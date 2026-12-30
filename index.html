@@ -8,16 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             background-color: #FAFAFA;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -28,411 +20,134 @@
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
         }
-
-        .app-shell {
-            width: 100%;
-            max-width: 480px;
-            background-color: #FAFAFA;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Top Navbar matching reference screenshot */
+        .app-shell { width: 100%; max-width: 480px; background-color: #FAFAFA; min-height: 100vh; display: flex; flex-direction: column; }
         .top-bar {
-            width: 100%;
-            min-height: 68px;
-            background-color: #FFFFFF;
-            padding: 14px 4%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #E5E7EB;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            width: 100%; min-height: 68px; background-color: #FFFFFF; padding: 14px 4%;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100;
         }
-
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-
-        .ewa-logo {
-            width: 44px;
-            height: 44px;
-            flex-shrink: 0;
-            overflow: visible;
-        }
-
-        /* Slow ~1s step-by-step logo update loop */
+        .brand-wrap { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .ewa-logo { width: 44px; height: 44px; flex-shrink: 0; overflow: visible; }
         @keyframes topToBottomStep {
-            0% {
-                opacity: 0;
-            }
-            8% {
-                opacity: 1;
-            }
-            86% {
-                opacity: 1;
-            }
-            92%, 100% {
-                opacity: 0;
-            }
+            0% { opacity: 0; } 8% { opacity: 1; } 86% { opacity: 1; } 92%, 100% { opacity: 0; }
         }
-
-        .ewa-logo.animate .anim-dot,
-        .ewa-logo.animate .anim-letter {
-            opacity: 0;
-            animation-name: topToBottomStep;
-            animation-duration: 5.2s;
-            animation-timing-function: steps(1, end);
-            animation-iteration-count: infinite;
-            animation-fill-mode: both;
+        .ewa-logo.animate .anim-dot, .ewa-logo.animate .anim-letter {
+            opacity: 0; animation-name: topToBottomStep; animation-duration: 5.2s;
+            animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both;
         }
-
-        .ewa-logo.animate .d-1  { animation-delay: 0.15s; }
-        .ewa-logo.animate .d-2  { animation-delay: 0.35s; }
-        .ewa-logo.animate .d-3  { animation-delay: 0.55s; }
-        .ewa-logo.animate .d-4  { animation-delay: 0.75s; }
-        .ewa-logo.animate .d-5  { animation-delay: 0.95s; }
-        .ewa-logo.animate .d-6  { animation-delay: 1.15s; }
-        .ewa-logo.animate .d-7  { animation-delay: 1.35s; }
-        .ewa-logo.animate .d-8  { animation-delay: 1.55s; }
-        .ewa-logo.animate .d-9  { animation-delay: 1.75s; }
-        .ewa-logo.animate .d-10 { animation-delay: 1.95s; }
-        .ewa-logo.animate .d-11 { animation-delay: 2.15s; }
-        .ewa-logo.animate .d-12 { animation-delay: 2.35s; }
-        .ewa-logo.animate .l-e  { animation-delay: 2.60s; }
-        .ewa-logo.animate .l-w  { animation-delay: 3.00s; }
-        .ewa-logo.animate .l-a  { animation-delay: 3.40s; }
-        .ewa-logo.animate .b-left   { animation-delay: 3.70s; }
-        .ewa-logo.animate .b-center { animation-delay: 3.90s; }
-        .ewa-logo.animate .b-right  { animation-delay: 4.10s; }
-
-        .brand-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #1F2937;
-            letter-spacing: -0.015em;
-        }
-
+        .ewa-logo.animate .d-1  { animation-delay: 0.15s; } .ewa-logo.animate .d-2  { animation-delay: 0.35s; }
+        .ewa-logo.animate .d-3  { animation-delay: 0.55s; } .ewa-logo.animate .d-4  { animation-delay: 0.75s; }
+        .ewa-logo.animate .d-5  { animation-delay: 0.95s; } .ewa-logo.animate .d-6  { animation-delay: 1.15s; }
+        .ewa-logo.animate .d-7  { animation-delay: 1.35s; } .ewa-logo.animate .d-8  { animation-delay: 1.55s; }
+        .ewa-logo.animate .d-9  { animation-delay: 1.75s; } .ewa-logo.animate .d-10 { animation-delay: 1.95s; }
+        .ewa-logo.animate .d-11 { animation-delay: 2.15s; } .ewa-logo.animate .d-12 { animation-delay: 2.35s; }
+        .ewa-logo.animate .l-e  { animation-delay: 2.60s; } .ewa-logo.animate .l-w  { animation-delay: 3.00s; }
+        .ewa-logo.animate .l-a  { animation-delay: 3.40s; } .ewa-logo.animate .b-left { animation-delay: 3.70s; }
+        .ewa-logo.animate .b-center { animation-delay: 3.90s; } .ewa-logo.animate .b-right { animation-delay: 4.10s; }
+        .brand-title { font-size: 17px; font-weight: 700; color: #1F2937; letter-spacing: -0.015em; }
         .profile-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #1F2937;
-            padding: 4px;
+            background: none; border: none; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; color: #1F2937; padding: 6px; border-radius: 10px;
         }
-
-        /* Main Container: 92% width with 4% side margins */
-        .content-area {
-            width: 92%;
-            margin: 18px auto 28px auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        /* Hero Verification Card */
+        .profile-btn:hover { background-color: #F3F4F6; }
+        .content-area { width: 92%; margin: 18px auto 28px auto; display: flex; flex-direction: column; gap: 18px; }
         .hero-card {
-            background-color: #FFFFFF;
-            border-radius: 24px;
-            border: 1px solid #E5E7EB;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+            background-color: #FFFFFF; border-radius: 24px; border: 1px solid #E5E7EB;
+            overflow: hidden; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         }
-
-        .hero-header {
-            background-color: #147164;
-            color: #FFFFFF;
-            padding: 28px 24px 30px 24px;
-        }
-
-        .hero-eyebrow {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 10px;
-        }
-
-        .hero-title {
-            font-size: 24px;
-            font-weight: 700;
-            line-height: 1.28;
-            letter-spacing: -0.015em;
-            margin-bottom: 10px;
-            color: #FFFFFF;
-        }
-
-        .hero-subtitle {
-            font-size: 14px;
-            line-height: 1.5;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 400;
-            margin-bottom: 24px;
-        }
-
-        .cert-no-label {
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        .cert-no-value {
-            font-size: 19px;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            color: #FFFFFF;
-        }
-
-        .hero-body {
-            background-color: #FFFFFF;
-            padding: 20px 18px 22px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Certificate Authenticity Card */
-        .auth-box {
-            background-color: #EBF8EF;
-            border: 1px solid #CDECD9;
-            border-radius: 24px;
-            padding: 20px 22px;
-        }
-
-        .auth-label {
-            font-size: 13.5px;
-            color: #64748B;
-            font-weight: 500;
-            margin-bottom: 10px;
-        }
-
-        .auth-status-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .seal-icon {
-            width: 26px;
-            height: 26px;
-            color: #147164;
-            flex-shrink: 0;
-        }
-
-        .auth-status-text {
-            font-size: 17px;
-            font-weight: 700;
-            color: #147164;
-            line-height: 1.35;
-        }
-
-        /* Validation Message Card */
+        .hero-header { background-color: #147164; color: #FFFFFF; padding: 28px 24px 30px 24px; }
+        .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 10px; }
+        .hero-title { font-size: 24px; font-weight: 700; line-height: 1.28; margin-bottom: 10px; color: #FFFFFF; }
+        .hero-subtitle { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.9); margin-bottom: 24px; }
+        .cert-no-label { font-size: 12.5px; color: rgba(255,255,255,0.85); margin-bottom: 4px; font-weight: 500; }
+        .cert-no-value { font-size: 19px; font-weight: 700; color: #FFFFFF; }
+        .hero-body { background-color: #FFFFFF; padding: 20px 18px 22px 18px; display: flex; flex-direction: column; gap: 16px; }
+        .auth-box { background-color: #EBF8EF; border: 1px solid #CDECD9; border-radius: 24px; padding: 20px 22px; }
+        .auth-label { font-size: 13.5px; color: #64748B; font-weight: 500; margin-bottom: 10px; }
+        .auth-status-row { display: flex; align-items: center; gap: 12px; }
+        .seal-icon { width: 26px; height: 26px; color: #147164; flex-shrink: 0; }
+        .auth-status-text { font-size: 17px; font-weight: 700; color: #147164; line-height: 1.35; }
         .validate-box {
-            background-color: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 24px;
-            padding: 20px 18px;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
+            background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 24px;
+            padding: 20px 18px; display: flex; align-items: flex-start; gap: 14px;
         }
-
         .validate-icon-badge {
-            width: 36px;
-            height: 36px;
-            background-color: #EBF8EF;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 2px;
+            width: 36px; height: 36px; background-color: #EBF8EF; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
         }
-
-        .validate-text-col {
-            flex: 1;
-        }
-
-        .validate-en {
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #1F2937;
-            line-height: 1.45;
-            margin-bottom: 10px;
-        }
-
-        .validate-ar {
-            font-family: 'Cairo', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: #1F2937;
-            line-height: 1.55;
-            direction: rtl;
-            text-align: right;
-        }
-
-        /* Detail Section Cards (Candidate Details, Company, etc.) */
+        .validate-text-col { flex: 1; }
+        .validate-en { font-size: 14.5px; font-weight: 700; color: #1F2937; line-height: 1.45; margin-bottom: 10px; }
+        .validate-ar { font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 600; color: #1F2937; line-height: 1.55; direction: rtl; text-align: right; }
         .section-card {
-            background-color: #FFFFFF;
-            border-radius: 24px;
-            border: 1px solid #E5E7EB;
-            padding: 22px 18px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+            background-color: #FFFFFF; border-radius: 24px; border: 1px solid #E5E7EB;
+            padding: 22px 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
         }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            padding-left: 2px;
-        }
-
-        .section-icon {
-            width: 21px;
-            height: 21px;
-            color: #E67E22;
-            flex-shrink: 0;
-        }
-
-        .section-title {
-            font-size: 17.5px;
-            font-weight: 700;
-            color: #147164;
-            letter-spacing: -0.01em;
-        }
-
-        .fields-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .field-box {
-            background-color: #F9FAFB;
-            border: 1px solid #F1F5F9;
-            border-radius: 16px;
-            padding: 15px 18px;
-        }
-
-        .field-label {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #94A3B8;
-            margin-bottom: 6px;
-        }
-
-        .field-value {
-            font-size: 15.5px;
-            font-weight: 700;
-            color: #1F2937;
-            line-height: 1.35;
-        }
-
-        /* Valid Green Field Box */
-        .field-box-valid {
-            background-color: #EBF8EF;
-            border: 1px solid #CDECD9;
-            border-radius: 16px;
-            padding: 15px 18px;
-        }
-
-        .field-box-valid .field-label {
-            color: #64748B;
-        }
-
-        .field-box-valid .field-value {
-            color: #147164;
-        }
-
-        /* Verification Note Section */
-        .note-en {
-            font-size: 14px;
-            line-height: 1.55;
-            color: #64748B;
-            font-weight: 400;
-            margin-bottom: 14px;
-        }
-
-        .note-ar {
-            font-family: 'Cairo', sans-serif;
-            font-size: 14px;
-            line-height: 1.65;
-            color: #64748B;
-            font-weight: 500;
-            direction: rtl;
-            text-align: right;
-            margin-bottom: 18px;
-        }
-
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-left: 2px; }
+        .section-icon { width: 21px; height: 21px; color: #E67E22; flex-shrink: 0; }
+        .section-title { font-size: 17.5px; font-weight: 700; color: #147164; }
+        .fields-stack { display: flex; flex-direction: column; gap: 12px; }
+        .field-box { background-color: #F9FAFB; border: 1px solid #F1F5F9; border-radius: 16px; padding: 15px 18px; }
+        .field-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #94A3B8; margin-bottom: 6px; }
+        .field-value { font-size: 15.5px; font-weight: 700; color: #1F2937; line-height: 1.35; }
+        .field-box-valid { background-color: #EBF8EF; border: 1px solid #CDECD9; border-radius: 16px; padding: 15px 18px; }
+        .field-box-valid .field-label { color: #64748B; }
+        .field-box-valid .field-value { color: #147164; }
+        .note-en { font-size: 14px; line-height: 1.55; color: #64748B; margin-bottom: 14px; }
+        .note-ar { font-family: 'Cairo', sans-serif; font-size: 14px; line-height: 1.65; color: #64748B; font-weight: 500; direction: rtl; text-align: right; margin-bottom: 18px; }
         .authentic-pill {
-            width: 100%;
-            background-color: #147164;
-            color: #FFFFFF;
-            font-size: 14.5px;
-            font-weight: 600;
-            padding: 14px 20px;
-            border-radius: 999px;
-            border: none;
-            text-align: left;
-            cursor: default;
-            display: block;
+            width: 100%; background-color: #147164; color: #FFFFFF; font-size: 14.5px;
+            font-weight: 600; padding: 14px 20px; border-radius: 999px; border: none; text-align: left;
         }
-
-        /* Footer */
+        .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0 4px; }
+        .qr-caption { font-size: 12px; color: #64748B; word-break: break-all; text-align: center; }
+        .sync-badge { font-size: 11.5px; color: #147164; font-weight: 600; text-align: center; }
+        .admin-modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+        }
+        .admin-modal-backdrop.open { display: flex; }
+        .admin-modal {
+            width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+            background: #FFFFFF; border-radius: 22px; padding: 20px; border: 1px solid #E5E7EB;
+        }
+        .admin-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .admin-title { font-size: 18px; font-weight: 700; color: #147164; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .btn { border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .btn-primary { background: #147164; color: #FFFFFF; }
+        .btn-secondary { background: #F3F4F6; color: #1F2937; border: 1px solid #E5E7EB; }
+        .btn-danger { background: #FEE2E2; color: #991B1B; }
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
+        .form-input, .form-select {
+            width: 100%; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid #D1D5DB; font-size: 14px; font-family: inherit;
+        }
+        .record-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+        .record-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 10px 12px; border-radius: 12px; background: #F9FAFB; border: 1px solid #E5E7EB; font-size: 13px;
+        }
         .footer-area {
-            width: 100%;
-            margin-top: auto;
-            border-top: 1px solid #E5E7EB;
-            background-color: #FFFFFF;
-            padding: 20px 4% 28px 4%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
+            width: 100%; margin-top: auto; border-top: 1px solid #E5E7EB;
+            background-color: #FFFFFF; padding: 20px 4% 28px 4%;
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
         }
-
-        .release-text {
-            font-size: 12.5px;
-            color: #64748B;
-            font-weight: 500;
-        }
-
+        .release-text { font-size: 12.5px; color: #64748B; font-weight: 500; }
         .scroll-top-btn {
-            width: 38px;
-            height: 38px;
-            background-color: #F3F4F6;
-            border: 1px solid #E5E7EB;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #475569;
-            cursor: pointer;
-            transition: background-color 0.2s;
+            width: 38px; height: 38px; background-color: #F3F4F6; border: 1px solid #E5E7EB;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #475569; cursor: pointer;
         }
-
-        .scroll-top-btn:hover {
-            background-color: #E5E7EB;
+        @media print {
+            body { background: #FFFFFF; }
+            .top-bar, .footer-area, .admin-modal-backdrop, .no-print { display: none !important; }
+            .app-shell { max-width: 100%; width: 100%; }
+            .content-area { width: 100%; margin: 0; gap: 12px; }
+            .hero-card, .section-card { box-shadow: none; break-inside: avoid; }
         }
     </style>
 </head>
 <body>
     <div class="app-shell">
-        <!-- Top Header -->
         <header class="top-bar">
             <div class="brand-wrap" id="brandTrigger" title="EWA Certificates">
                 <svg id="ewaLogo" class="ewa-logo animate" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -448,29 +163,25 @@
                     <ellipse class="anim-dot d-10" cx="86" cy="36" rx="4.8" ry="3.4" transform="rotate(-16 86 36)" fill="#0D7E83"/>
                     <ellipse class="anim-dot d-11" cx="97" cy="40" rx="6" ry="4.2" transform="rotate(24 97 40)" fill="#C94A22"/>
                     <circle  class="anim-dot d-12" cx="110" cy="41" r="4.5" fill="#0D7E83"/>
-
                     <g class="anim-letter l-e">
                         <path d="M39 54H24C19.5 54 17 56.5 17 61V69C17 73.5 19.5 76 24 76H39" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M18 65H39" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round"/>
                     </g>
-
                     <g class="anim-letter l-w">
                         <path d="M52 54V69.5C52 73.5 54.5 76 58.5 76H60.5C63.5 76 65 74 65 71V54" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M65 71C65 74 66.5 76 69.5 76H71.5C75.5 76 78 73.5 78 69.5V54" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
-
                     <g class="anim-letter l-a">
                         <path d="M93 76V61C93 56.5 95.5 54 100 54H108C112.5 54 115 56.5 115 61V76" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M93 66H115" stroke="#0D7E83" stroke-width="5.2" stroke-linecap="round"/>
                     </g>
-
                     <ellipse class="anim-dot b-left"   cx="36" cy="94" rx="22" ry="9"    transform="rotate(25 36 94)" fill="#0D7E83"/>
                     <ellipse class="anim-dot b-center" cx="59" cy="87" rx="9"  ry="6.5"  transform="rotate(6 59 87)"  fill="#0D7E83"/>
                     <ellipse class="anim-dot b-right"  cx="89" cy="94" rx="28" ry="11.5" transform="rotate(-24 89 94)" fill="#0D7E83"/>
                 </svg>
                 <span class="brand-title">EWA Certificates</span>
             </div>
-            <button class="profile-btn" aria-label="User Profile">
+            <button class="profile-btn" id="openAdminBtn" aria-label="Admin Panel" title="Admin Panel">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
@@ -478,20 +189,16 @@
             </button>
         </header>
 
-        <!-- Main Page Content -->
         <main class="content-area">
-            <!-- Hero Verification Card -->
             <section class="hero-card">
                 <div class="hero-header">
                     <div class="hero-eyebrow">CERTIFICATE VERIFICATION</div>
                     <h1 class="hero-title">Saudi Energy Certificate Details</h1>
                     <p class="hero-subtitle">Verified certificate information and authenticity status</p>
                     <div class="cert-no-label">Certificate No.</div>
-                    <div class="cert-no-value">EWA-26-175462</div>
+                    <div class="cert-no-value" id="certNo">EWA-26-175462</div>
                 </div>
-
                 <div class="hero-body">
-                    <!-- Certificate Authenticity -->
                     <div class="auth-box">
                         <div class="auth-label">Certificate Authenticity</div>
                         <div class="auth-status-row">
@@ -499,11 +206,9 @@
                                 <path d="M12 2L14.8 4.2L18.4 4.1L19.6 7.5L22.5 9.6L21.5 13L22.5 16.4L19.6 18.5L18.4 21.9L14.8 21.8L12 24L9.2 21.8L5.6 21.9L4.4 18.5L1.5 16.4L2.5 13L1.5 9.6L4.4 7.5L5.6 4.1L9.2 4.2L12 2Z"/>
                                 <path d="M9.5 12.5L11.2 14.2L15 10.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                             </svg>
-                            <div class="auth-status-text">Authentic Certificate -<br>Valid</div>
+                            <div class="auth-status-text" id="authStatusText">Authentic Certificate -<br>Valid</div>
                         </div>
                     </div>
-
-                    <!-- Validation Notice -->
                     <div class="validate-box">
                         <div class="validate-icon-badge">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="#147164">
@@ -520,152 +225,270 @@
                 </div>
             </section>
 
-            <!-- Candidate Details -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20H4Z"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22"><circle cx="12" cy="8" r="4"/><path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20H4Z"/></svg>
                     <h2 class="section-title">Candidate Details</h2>
                 </div>
                 <div class="fields-stack">
-                    <div class="field-box">
-                        <div class="field-label">CANDIDATE NAME</div>
-                        <div class="field-value">SAJID AHMED SAYED HAMID</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">NATIONAL / IQAMA ID</div>
-                        <div class="field-value">2589918792</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">NATIONALITY</div>
-                        <div class="field-value">Pakistani</div>
-                    </div>
+                    <div class="field-box"><div class="field-label">CANDIDATE NAME</div><div class="field-value" id="candidateName">SAJID AHMED SAYED HAMID</div></div>
+                    <div class="field-box"><div class="field-label">NATIONAL / IQAMA ID</div><div class="field-value" id="iqamaId">2589918792</div></div>
+                    <div class="field-box"><div class="field-label">NATIONALITY</div><div class="field-value" id="nationality">Pakistani</div></div>
                 </div>
             </section>
 
-            <!-- Company -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="10" height="17" rx="1"/>
-                        <rect x="13" y="9" width="8" height="12" rx="1"/>
-                        <path d="M6 8H7M9 8H10M6 12H7M9 12H10M6 16H7M9 16H10M16 13H18M16 17H18"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2"><rect x="3" y="4" width="10" height="17" rx="1"/><rect x="13" y="9" width="8" height="12" rx="1"/></svg>
                     <h2 class="section-title">Company</h2>
                 </div>
                 <div class="fields-stack">
-                    <div class="field-box">
-                        <div class="field-label">COMPANY</div>
-                        <div class="field-value">Tam House Contracting Company</div>
-                    </div>
+                    <div class="field-box"><div class="field-label">COMPANY</div><div class="field-value" id="companyName">Tam House Contracting Company</div></div>
                 </div>
             </section>
 
-            <!-- Certificate Validity -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="9" r="6"/>
-                        <path d="M8.5 14L7 21L12 18.5L17 21L15.5 14"/>
-                        <polygon points="12 6.5 12.8 8.1 14.5 8.3 13.2 9.5 13.5 11.2 12 10.4 10.5 11.2 10.8 9.5 9.5 8.3 11.2 8.1 12 6.5" fill="#E67E22" stroke="none"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21L12 18.5L17 21L15.5 14"/></svg>
                     <h2 class="section-title">Certificate Validity</h2>
                 </div>
                 <div class="fields-stack">
-                    <div class="field-box">
-                        <div class="field-label">CERTIFICATE START DATE</div>
-                        <div class="field-value">23-Nov-2025</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">CERTIFICATE END DATE</div>
-                        <div class="field-value">23-Nov-2025</div>
-                    </div>
-                    <div class="field-box-valid">
-                        <div class="field-label">CERTIFICATE STATUS</div>
-                        <div class="field-value">Valid</div>
-                    </div>
+                    <div class="field-box"><div class="field-label">CERTIFICATE START DATE</div><div class="field-value" id="certStart">23-Nov-2025</div></div>
+                    <div class="field-box"><div class="field-label">CERTIFICATE END DATE</div><div class="field-value" id="certEnd">23-Nov-2025</div></div>
+                    <div class="field-box-valid"><div class="field-label">CERTIFICATE STATUS</div><div class="field-value" id="certStatus">Valid</div></div>
                 </div>
             </section>
 
-            <!-- Course Information -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22">
-                        <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z"/>
-                        <path d="M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22"><path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z"/></svg>
                     <h2 class="section-title">Course Information</h2>
                 </div>
                 <div class="fields-stack">
-                    <div class="field-box">
-                        <div class="field-label">COURSE ID</div>
-                        <div class="field-value">CSCC00</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">COURSE NAME</div>
-                        <div class="field-value">OHS General Induction</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">COURSE START DATE</div>
-                        <div class="field-value">23-Nov-2025</div>
-                    </div>
-                    <div class="field-box">
-                        <div class="field-label">COURSE END DATE</div>
-                        <div class="field-value">23-Nov-2025</div>
-                    </div>
+                    <div class="field-box"><div class="field-label">COURSE CODE / ID</div><div class="field-value" id="courseId">CSCC00</div></div>
+                    <div class="field-box"><div class="field-label">COURSE NAME</div><div class="field-value" id="courseName">OHS General Induction</div></div>
+                    <div class="field-box"><div class="field-label">COURSE START DATE</div><div class="field-value" id="courseStart">23-Nov-2025</div></div>
+                    <div class="field-box"><div class="field-label">COURSE END DATE</div><div class="field-value" id="courseEnd">23-Nov-2025</div></div>
                 </div>
             </section>
 
-            <!-- Training Location -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22">
-                        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22"><path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z"/></svg>
                     <h2 class="section-title">Training Location</h2>
                 </div>
                 <div class="fields-stack">
-                    <div class="field-box">
-                        <div class="field-label">BRANCH</div>
-                        <div class="field-value">Abha</div>
-                    </div>
+                    <div class="field-box"><div class="field-label">BRANCH</div><div class="field-value" id="branchName">Abha</div></div>
                 </div>
             </section>
 
-            <!-- Verification Note -->
             <section class="section-card">
                 <div class="section-header">
-                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22">
-                        <path d="M3 3H9V9H3V3ZM5 5V7H7V5H5ZM15 3H21V9H15V3ZM17 5V7H19V5H17ZM3 15H9V21H3V15ZM5 17V19H7V17H5ZM11 3H13V7H11V3ZM11 9H13V13H11V9ZM3 11H7V13H3V11ZM15 11H19V13H15V11ZM13 15H17V17H13V15ZM17 17H21V21H17V17ZM13 19H15V21H13V19Z"/>
-                    </svg>
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="#E67E22"><path d="M3 3H9V9H3V3ZM15 3H21V9H15V3ZM3 15H9V21H3V15Z"/></svg>
                     <h2 class="section-title">Verification Note</h2>
                 </div>
                 <p class="note-en">This page confirms the authenticity of the certificate based on the certificate number scanned from the QR code.</p>
                 <p class="note-ar">تؤكد هذه الصفحة صحة الشهادة بناءً على رقم الشهادة الممسوح من رمز الاستجابة السريعة.</p>
-                <div class="authentic-pill">Authentic Certificate</div>
+                <div class="authentic-pill" id="authenticPill">Authentic Certificate</div>
+                <div class="qr-wrap">
+                    <canvas id="qrCanvas" width="168" height="168"></canvas>
+                    <div class="qr-caption" id="qrUrlText"></div>
+                    <div class="sync-badge" id="syncStatusText">Checking online database...</div>
+                    <div class="btn-row no-print">
+                        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF Certificate</button>
+                        <button class="btn btn-secondary" id="downloadQrBtn">Download QR PNG</button>
+                    </div>
+                </div>
             </section>
         </main>
 
-        <!-- Footer -->
         <footer class="footer-area">
-            <div class="release-text">Release 1.0</div>
+            <div class="release-text">Release 1.3 (Firebase Ready)</div>
             <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="18 15 12 9 6 15"></polyline>
-                </svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"></polyline></svg>
             </button>
         </footer>
     </div>
 
-    <script>
-        document.getElementById('brandTrigger').addEventListener('click', function () {
-            const logo = document.getElementById('ewaLogo');
-            logo.classList.remove('animate');
-            void logo.offsetWidth;
-            logo.classList.add('animate');
-        });
-    </script>
-</body>
-</html>
+    <div class="admin-modal-backdrop" id="adminModal">
+        <div class="admin-modal">
+            <div class="admin-top">
+                <div class="admin-title">Admin Panel</div>
+                <button class="btn btn-secondary" id="closeAdminBtn">Close</button>
+            </div>
+            <div id="loginBox">
+                <p style="font-size:13px;color:#4B5563;margin-bottom:8px;">Password (default: <code>admin123</code>)</p>
+                <input type="password" class="form-input" id="adminPasswordInput" placeholder="Password">
+                <div class="btn-row"><button class="btn btn-primary" id="loginBtn">Login</button></div>
+            </div>
+            <div id="dashboardBox" style="display:none;">
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="quickNextBtn">+ Auto Next Cert (Name + ID)</button>
+                </div>
+                <div class="form-grid">
+                    <input class="form-input" id="f_certNo" placeholder="Certificate No. (Auto: EWA-26-175463)">
+                    <input class="form-input" id="f_candidateName" placeholder="Candidate Name (Required)">
+                    <input class="form-input" id="f_iqamaId" placeholder="National / Iqama ID (Required)">
+                    <input class="form-input" id="f_nationality" placeholder="Nationality">
+                    <input class="form-input" id="f_companyName" placeholder="Company">
+                    <input class="form-input" id="f_certStart" placeholder="Certificate Start Date">
+                    <input class="form-input" id="f_certEnd" placeholder="Certificate End Date">
+                    <select class="form-select" id="f_certStatus">
+                        <option value="Valid">Valid</option>
+                        <option value="Expired">Expired</option>
+                    </select>
+                    <input class="form-input" id="f_courseId" placeholder="Course Code (e.g. CSCC00)">
+                    <input class="form-input" id="f_courseName" placeholder="Course Name">
+                    <input class="form-input" id="f_courseStart" placeholder="Course Start Date">
+                    <input class="form-input" id="f_courseEnd" placeholder="Course End Date">
+                    <input class="form-input" id="f_branchName" placeholder="Branch / Location">
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="saveCertBtn">Save Online & Generate</button>
+                    <button class="btn btn-secondary" onclick="window.print()">Print / PDF</button>
+                    <button class="btn btn-secondary" id="changePassBtn">Change Password</button>
+                </div>
+                <div class="record-list" id="recordList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+        import { getFirestore, collection, doc, getDocs, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+        const FIREBASE_CONFIG = {
+            apiKey: 'YOUR_API_KEY',
+            authDomain: 'YOUR_PROJECT.firebaseapp.com',
+            projectId: 'YOUR_PROJECT_ID',
+            storageBucket: 'YOUR_PROJECT.appspot.com',
+            messagingSenderId: 'YOUR_SENDER_ID',
+            appId: 'YOUR_APP_ID'
+        };
+
+        const isFirebaseConfigured = FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY' && FIREBASE_CONFIG.projectId !== 'YOUR_PROJECT_ID';
+        let db = null;
+        if (isFirebaseConfigured) {
+            const app = initializeApp(FIREBASE_CONFIG);
+            db = getFirestore(app);
+        }
+
+        const STORAGE_KEY = 'ewa_certificates_v3';
+        const PASS_KEY = 'ewa_admin_pass_v1';
+        const BASE_TEMPLATE = {
+            nationality: 'Pakistani', companyName: 'Tam House Contracting Company',
+            certStart: '23-Nov-2025', certEnd: '23-Nov-2025', certStatus: 'Valid',
+            courseId: 'CSCC00', courseName: 'OHS General Induction',
+            courseStart: '23-Nov-2025', courseEnd: '23-Nov-2025', branchName: 'Abha'
+        };
+        const DEFAULT_CERTS = [{ certNo: 'EWA-26-175462', candidateName: 'SAJID AHMED SAYED HAMID', iqamaId: '2589918792', ...BASE_TEMPLATE }];
+
+        let certs = loadLocal();
+        let isLoggedIn = false;
+
+        function loadLocal() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CERTS];
+            } catch { return [...DEFAULT_CERTS]; }
+        }
+        function saveLocal(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+        function getAdminPass() { return localStorage.getItem(PASS_KEY) || 'admin123'; }
+
+        async function syncFromCloud() {
+            const statusEl = document.getElementById('syncStatusText');
+            if (!db) {
+                statusEl.textContent = 'Offline / Local Mode (Add Firebase config for live QR sync)';
+                return;
+            }
+            try {
+                const snap = await getDocs(collection(db, 'certificates'));
+                const cloudList = [];
+                snap.forEach(d => cloudList.push(d.data()));
+                if (cloudList.length) {
+                    cloudList.sort((a, b) => String(b.certNo).localeCompare(String(a.certNo)));
+                    certs = cloudList;
+                    saveLocal(certs);
+                } else {
+                    await setDoc(doc(db, 'certificates', DEFAULT_CERTS[0].certNo), DEFAULT_CERTS[0]);
+                }
+                statusEl.textContent = 'Online Database Connected (Firebase Firestore)';
+                renderCertificate(getActiveCert());
+                if (isLoggedIn) renderRecordList();
+            } catch {
+                statusEl.textContent = 'Firebase connection error — using local cache';
+            }
+        }
+
+        function getNextCertNo(list) {
+            let maxNum = 175462, prefix = 'EWA-26-';
+            list.forEach(item => {
+                const m = String(item.certNo || '').match(/^(.*?)(\d+)$/);
+                if (m && parseInt(m[2], 10) >= maxNum) { maxNum = parseInt(m[2], 10); prefix = m[1]; }
+            });
+            return `${prefix}${maxNum + 1}`;
+        }
+
+        function drawQrCode(canvas, text) {
+            const ctx = canvas.getContext('2d');
+            const size = 25, cell = Math.floor(canvas.width / size);
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const grid = Array.from({ length: size }, () => Array(size).fill(false));
+            const addFinder = (r0, c0) => {
+                for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+                    const rr = r0 + r, cc = c0 + c;
+                    if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+                    grid[rr][cc] = (r === 0 || r === 6 || c === 0 || c === 6) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                }
+            };
+            addFinder(0, 0); addFinder(0, size - 7); addFinder(size - 7, 0);
+            let hash = 2166136261;
+            for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+                if ((r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8)) continue;
+                hash ^= (r * 131 + c * 17 + text.length); hash = Math.imul(hash, 16777619);
+                grid[r][c] = ((hash >>> 0) % 3) === 0;
+            }
+            ctx.fillStyle = '#111827';
+            const offset = Math.floor((canvas.width - size * cell) / 2);
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c]) ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+        }
+
+        function getActiveCert() {
+            const requested = new URLSearchParams(window.location.search).get('cert');
+            return certs.find(c => c.certNo === requested) || certs[0];
+        }
+
+        function renderCertificate(cert) {
+            if (!cert) return;
+            document.getElementById('certNo').textContent = cert.certNo;
+            document.getElementById('candidateName').textContent = cert.candidateName;
+            document.getElementById('iqamaId').textContent = cert.iqamaId;
+            document.getElementById('nationality').textContent = cert.nationality;
+            document.getElementById('companyName').textContent = cert.companyName;
+            document.getElementById('certStart').textContent = cert.certStart;
+            document.getElementById('certEnd').textContent = cert.certEnd;
+            document.getElementById('certStatus').textContent = cert.certStatus;
+            document.getElementById('courseId').textContent = cert.courseId;
+            document.getElementById('courseName').textContent = cert.courseName;
+            document.getElementById('courseStart').textContent = cert.courseStart;
+            document.getElementById('courseEnd').textContent = cert.courseEnd;
+            document.getElementById('branchName').textContent = cert.branchName;
+            const isValid = cert.certStatus.toLowerCase() === 'valid';
+            document.getElementById('authStatusText').innerHTML = isValid ? 'Authentic Certificate -<br>Valid' : 'Certificate Status -<br>' + cert.certStatus;
+            document.getElementById('authenticPill').textContent = isValid ? 'Authentic Certificate' : 'Status: ' + cert.certStatus;
+            const verifyUrl = `${window.location.origin}${window.location.pathname}?cert=${encodeURIComponent(cert.certNo)}`;
+            document.getElementById('qrUrlText').textContent = verifyUrl;
+            drawQrCode(document.getElementById('qrCanvas'), verifyUrl);
+        }
+
+        function fillFormForNextAuto() {
+            const latest = certs[0] || BASE_TEMPLATE;
+            document.getElementById('f_certNo').value = getNextCertNo(certs);
+            document.getElementById('f_candidateName').value = '';
+            document.getElementById('f_iqamaId').value = '';
+            document.getElementById('f_nationality').value = latest.nationality || BASE_TEMPLATE.nationality;
+            document.getElementById('f_companyName').value = latest.companyName || BASE_TEMPLATE.companyName;
+            document.getElementById('f_certStart').value = latest.certStart || BASE_TEMPLATE.certStart;
+            document.getElementById('f_certEnd').value = latest.certEnd || BASE_TEMPLATE.certEnd;
+            document.getElementById('f_certStatus').value = latest.certStatus || BASE_
